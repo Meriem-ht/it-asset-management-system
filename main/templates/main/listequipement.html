@@ -1,0 +1,298 @@
+{% extends 'main/base.html' %}
+{% load static %}
+{% block content %}
+<div class="page-header d-flex justify-content-between mb-3">
+    <div class="page-title">
+    <h4>Liste des équipements</h4>
+    <h6>Controler vos équipements</h6>
+    </div>
+    <div class="page-btn ">
+    <a href="{% url 'ajouter-equipement' %}" class="btn btn-added"><img src="{% static 'images/icons/plus1.svg' %}" alt="img" class="mr-1 ">Ajouter un nouveau équipement</a>
+    </div>
+    </div> 
+<form method="get" action="{% url 'list-equipement' %}">
+{% csrf_token %} 
+    <div class="card">
+    <div class="card-body">
+        <div class="table-top d-flex justify-content-between align-items-center mb-4">
+            <div class="search-set d-flex align-items-center">
+                <div class="search-path">
+                    <a class="btn btn-filter set-close">
+                        <span class="filter-icon"><i class="fa-solid fa-filter"></i></span>
+                        <span class="close-icon d-none"><i class="fa-regular fa-circle-xmark"></i></span>
+                    </a>
+                </div>
+                <div class="search-container ">
+                    <input type="search" id="table-search" class="form-control" placeholder="Rechercher...">
+                </div>
+            </div>
+        </div>
+    <div class="card mb-0 d-none" id="filter_inputs">
+    <div class="card-body pb-0">
+    <div class="row">
+    <div class="col-lg-12 col-sm-12">
+    <div class="row">
+    <div class="col-lg col-sm-6 col-12">
+    <div class="form-group">
+    <select class="select" name="type" id="id_type">
+        <option value="">Sélectionnez un type</option>
+        {% for type in types %}
+            <option value="{{ type.id }}">{{ type.nom }}</option>
+        {% endfor %}
+    </select>
+    </div>
+    </div>
+    <div class="col-lg col-sm-6 col-12">
+     <div class="form-group">
+        <select  name="structure" id="id_structure">
+            <option value="">Sélectionnez une structure</option>
+            {% for structure in structures %}
+                <option value="{{ structure.id }}">{{ structure.nom }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    </div>
+    <div class="col-lg col-sm-6 col-12">
+    <div class="form-group">
+    <select class="select" name="service" id="id_service">
+        <option value="">Sélectionnez un service</option>
+        {% for service in services %}
+            <option value="{{ service.id }}">{{ service.nom }}</option>
+        {% endfor %}
+    </select>
+    </div>
+    </div>
+    <div class="col-lg col-sm-6 col-12">
+    <div class="form-group">
+    <select class="select" name="marque" id="id_marque">
+        <option value="">Sélectionnez une marque</option>
+        {% for marque in marques %}
+            <option value="{{ marque.id }}">{{ marque.nom }}</option>
+        {% endfor %}  
+    </select>
+    </div>
+    </div>
+    </div>
+     
+    <div class="row m-2 d-flex flex-column">
+        <h5 class="check-title ">Choisir l'état </h5>
+        <div class="d-flex align-items-center justify-content-around my-3">
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="etat" value="En Marche" required id="id_etat_0">
+                <label class="form-check-label" for="id_etat_0">
+                  En Marche
+                </label>
+              </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="etat" value="En Panne" required id="id_etat_1">
+                <label class="form-check-label" for="id_etat_1">
+                  En Panne
+                </label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="etat" value="En Réparation" required id="id_etat_2">
+                <label class="form-check-label" for="id_etat_2">
+                  En Réparation
+                </label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="etat" value="Pre- A Reformer" required id="id_etat_3">
+                <label class="form-check-label" for="id_etat_3">
+                  Pre- A Reformer 
+                </label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="etat" value="A Reformer" required id="id_etat_4">
+                <label class="form-check-label" for="id_etat_4">
+                   A Reformer 
+                </label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="etat" value="Reformer" required id="id_etat_5">
+                <label class="form-check-label" for="id_etat_5">
+                  Reformer 
+                </label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="etat" value="Stock" required id="id_etat_6">
+                <label class="form-check-label" for="id_etat_6">
+                  Stock 
+                </label>
+              </div>
+        </div>
+    </div>
+    <div class="col-lg-12 d-flex justify-content-end ">
+        <div class="form-group">
+        <button class="btn btn-filters" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+        </div>
+    
+   
+    </div>
+    </div>
+    </div>
+    </div> 
+    <div class="table-responsive">
+    <table id="example" class="table table-striped " style="width:100%">
+    <thead>
+    <tr class="text-center">
+    <th>Type</th>
+    <th>Code Barre</th>
+    <th>Numéro Série </th>
+    <th>Marque</th>
+    <th>Model</th>
+    <th>Etat</th>
+    <th>Structure</th>
+    <th>Service</th>
+    <th>utilisateur</th>
+    <th>Ram</th>
+    <th>Processeur</th>
+    <th>Systéme </th>
+    <th>option</th>
+    </tr>
+    </thead>
+    <tbody>
+   
+ {% for equipment in equipments %}
+<tr data-equipment-id="{{ equipment.id }}">
+    <td>{{ equipment.type }}</td>
+    <td>{{ equipment.codebar }}</td>
+    <td>{{ equipment.numserie }}</td>
+    <td>{{ equipment.marque }}</td>
+    <td>{{ equipment.model }}</td>
+    <td class="badges">{{ equipment.etat }}</td>
+    <td>
+        {% if equipment.latest_assignment.est_affecte %}
+            {{ equipment.latest_assignment.structure_concerne.nom }}
+        {% else %}
+            -
+        {% endif %}
+    </td>
+    <td>
+        {% if equipment.latest_assignment.est_affecte %}
+            {{ equipment.latest_assignment.service_concerne.nom }}
+        {% else %}
+            -
+        {% endif %}
+    </td>
+    <td>
+        {% if equipment.latest_assignment.est_affecte %}
+            {{ equipment.latest_assignment.affecter_a  }}
+        {% else %}
+            -
+        {% endif %}
+    </td>
+    <td >{{ equipment.ram }}</td>
+    <td >{{ equipment.processor }}</td>
+    <td >{{ equipment.system_exploitation }}</td>
+    <td>
+        <a class="me-3" href="{% url 'modifier-equipement' equipment.id %}">
+            <img src="{% static 'images/icons/edit.svg' %}" alt="img">
+        </a>
+    </td>
+</tr>
+{% endfor %}
+
+
+    </tbody>
+    </table>
+    </div> 
+    </div>
+    </div>
+    
+    </div>
+</form>
+<script>
+    $(document).ready(function() {
+    var table = $('#example').DataTable({
+        paging: true,
+        pageLength: 10,
+        searching: true,
+        dom: 'Bfrtip',
+        buttons: [
+            'colvis',
+            {
+                extend: 'pdf',
+                text: '<i class="fa-solid fa-file-pdf" style="color: #fa0025;"></i>',
+                titleAttr: 'Export to PDF',
+                exportOptions: {
+                    columns: ':visible'
+                }
+            },
+            {
+                extend: 'excel',
+                text: '<i class="fa-regular fa-file-excel" style="color: #4fd345;"></i>',
+                titleAttr: 'Export to Excel',
+                exportOptions: {
+                    columns: ':visible'
+                }
+            },
+            {
+                extend: 'print',
+                text: '<i class="fa-solid fa-print"></i>',
+                titleAttr: 'Print',
+                customize: function(win) {
+                    $(win.document.body).find('table').addClass('display').css('font-size', '9px');
+                },
+                exportOptions: {
+                    columns: ':visible'
+                }
+            },
+            {
+                extend: 'csv',
+                text: '<i class="fa-solid fa-file-csv" style="color: #25b67f;"></i>',
+                titleAttr: 'Export to CSV',
+                exportOptions: {
+                    columns: ':visible'
+                }
+                
+            },
+            {
+                extend: 'copy',
+                text: '<i class="fa-solid fa-copy" style="color: #7d7d7d;"></i>',
+                titleAttr: 'Copy to Clipboard',
+                exportOptions: {
+                    columns: ':visible'
+                }
+               
+            },
+        ],
+        createdRow: function(row, data, dataIndex) {
+            var etat = data[5];
+            if (etat === "En Marche") {
+                $(row).find('td:eq(5)').addClass('en-marche');
+            } else if (etat === "En Panne") {
+                $(row).find('td:eq(5)').addClass('en-panne');
+            }
+            else if(etat==="Pre- A Reformer" || etat ==="A Reformer"){
+                $(row).find('td:eq(5)').addClass('pre-reformer');
+            }
+            else if (etat === "Reformer") {
+                $(row).find('td:eq(5)').addClass('reformer');
+            }
+            else if (etat === "En Réparation") {
+                $(row).find('td:eq(5)').addClass('réparation');
+            }
+            else if (etat === "Stock") {
+                $(row).find('td:eq(5)').addClass('en-marche');
+            }
+            
+        },
+        select:true,
+        "columnDefs": [
+      {
+        "targets": [10, 11], 
+        "width": "200px" 
+      },
+    ]
+    });
+    $('#table-search').on('keyup', function() {
+        table.search($(this).val()).draw();
+    });
+
+});
+
+</script>
+    
+{% endblock %}
+

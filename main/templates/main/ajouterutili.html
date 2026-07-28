@@ -1,0 +1,109 @@
+{% extends 'main/base.html' %}
+{% block content %}
+<div class="page-header mb-3">
+    <div class="page-title">
+    <h4>Ajouter utilisateur</h4>
+    <h6>Créer un nouveau utilisateur</h6>
+    </div>
+    </div>
+    <form method="post">
+        {% csrf_token %}
+        {% if form.errors %}
+        <div class="alert alert-danger">
+        <ul class="error-list">
+               {% for field, errors in form.errors.items %}
+               {% for error in errors %}
+               <li class="error-item"><strong>{{ field }}:</strong> {{ error }}</li>
+               {% endfor %}
+               {% endfor %}
+        </ul>
+        </div>
+       {% endif %}
+       {% if messages %}
+           <div class="alert alert-success">
+            {% for message in messages %}
+            {{ message }}
+            {% endfor %}
+           </div>
+       {% endif %}
+        <div class="card">
+            <div class="card-body">
+            <div class="row">
+            <div class="col-lg-4">
+            <div class="form-group">
+            <label>Nom</label>
+            <input type="text" name="nom">
+            </div>
+            </div>
+            <div class="col-lg-4">
+            <div class="form-group">
+            <label>Prénom</label>
+            <input type="text" name="prénom">
+            </div>
+            </div>
+            <div class="col-lg-4">
+            <div class="form-group">
+            <label>Mobile</label>
+            <input type="number" min="1" name="num_tlph">
+            </div>
+            </div>
+            <div class="col-lg-4">
+            <div class="form-group">
+            <label>Email</label>
+            <input type="text" name="email">
+            </div>
+            </div>
+            <div class="col-lg-4">
+            <div class="form-group">
+                <label>Structure</label>
+                <select id="structureSelect" name="structure" class="form-control">
+                    <option value="">Sélectionnez une structure</option>
+                    {% for structure in structures %}
+                        <option value="{{ structure.id }}">{{ structure.nom }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+         </div>
+          <div class="col-lg-4">
+            <div class="form-group">
+                <label >Service</label>
+                <select id="serviceSelect" name="service" class="form-control">
+                    <option value="">Sélectionnez un service</option>
+                    <!-- Options de service seront générées dynamiquement -->
+
+                </select>
+                {{ form.service.errors }}
+            </div>
+        </div>
+            <div class="col-lg-12 submit mt-3">
+                <a href="#"  class="mr-3" > <button type="submit" class="btn btn-submit ">Ajouter</button></a>
+                <a href="#"  class="mr-3"> <input type="reset" class="btn btn-cancel"></a>
+            </div>
+            </div>
+            </div>
+            </div>
+    </form> 
+    <script>
+        const structureSelect = document.getElementById('structureSelect');
+        const serviceSelect = document.getElementById('serviceSelect');
+    
+        structureSelect.addEventListener('change', () => {
+            const structureId = structureSelect.value;
+            // Make an AJAX request to fetch services for the selected structure
+            fetch(`/get_services/${structureId}/`)
+                .then(response => response.json())
+                .then(data => {
+                    // Clear previous options
+                    serviceSelect.innerHTML = '';
+                    // Populate the service select with options
+                    data.forEach(service => {
+                        const option = document.createElement('option');
+                        option.value = service.id;
+                        option.textContent = service.nom;
+                        serviceSelect.appendChild(option);
+                    });
+                });
+        });
+    </script> 
+
+{% endblock %}

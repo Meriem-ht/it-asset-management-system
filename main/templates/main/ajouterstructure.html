@@ -1,0 +1,54 @@
+{% extends 'main/base.html' %}
+{% block content %}
+<div class="page-header mb-3">
+    <div class="page-title">
+    <h4>Ajouter Structure</h4>
+    </div>
+    </div>
+      <form method="post">
+            {% csrf_token %}
+            {% if form.errors %}
+            <div class="alert alert-danger">
+            <ul class="error-list">
+                   {% for field, errors in form.errors.items %}
+                   {% for error in errors %}
+                   <li class="error-item"><strong>{{ field }}:</strong> {{ error }}</li>
+                   {% endfor %}
+                   {% endfor %}
+            </ul>
+            </div>
+           {% endif %}
+           {% if messages %}
+               <div class="alert alert-success">
+                {% for message in messages %}
+                {{ message }}
+                {% endfor %}
+               </div>
+           {% endif %}
+            <div class="form-group">
+                <label for="{{ structure_form.nom.id_for_label }}">Nom de la structure</label>
+                {{ structure_form.nom }}
+                {{ structure_form.nom.errors }}
+            </div>
+            
+            <h2>Service</h2>
+            {{ service_formset.management_form }}
+            {% for form in service_formset %}
+            <div class="card">
+                <div class="card-body">
+                    <div class="form-group">
+                        <label for="{{ form.nom.id_for_label }}">Nom du service</label>
+                        {{ form.nom }}
+                        {{ form.nom.errors }}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+            <div class="add-form mt-3">
+            <button type="submit" class="btn btn-submit">Ajouter</button>
+            </div>
+        </form>
+      
+   
+
+{% endblock %}

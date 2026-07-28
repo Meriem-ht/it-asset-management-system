@@ -1,0 +1,140 @@
+ {% extends 'main/base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="page-header mb-3">
+    <div class="page-title">
+    <h4>Affecter équipement</h4>
+    </div>
+</div>
+
+<form method="post" action="{% url 'affecter-equipement' %}" id="affecterForm">
+    {% csrf_token %}
+    <div class="card">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-lg-4 d-flex align-items-center">
+                    <div class="form-group flex-1">
+                        <label for="id_affecter_a">Utilisateur</label>
+                        <select id="id_affecter_a" name="affecter_a" onchange="getUserData(this.value)">
+                            <option value="">Sélectionnez un utilisateur</option>
+                            {% for utilisateur in utilisateurs %}
+                            <option value="{{ utilisateur.id }}">{{ utilisateur.nom }} {{ utilisateur.prénom }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <a href="{% url 'ajouter-utilisateur' %}" class="add-user-btn d-flex justify-content-center align-items-center ml-3"><img src="{% static 'images/icons/plus1.svg' %}" alt=""></a>
+                </div>
+                <div class="col-lg-4">
+                    <div class="form-group">
+                        <label for="id_structure">Structure</label>
+                        <input type="text" id="id_structure"  name="structure_concerne" readonly>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="form-group">
+                        <label for="id_service">Service</label>
+                        <input type="text" id="id_service"  readonly>            
+                    </div>
+                </div>
+                <div class="col-lg-4 d-none" >
+                    <div class="form-group">
+                        <label for="id_service_concerne">Service Concerne</label>
+                        <input type="hidden" id="id_service_concerne" name="service_concerne">
+                    </div>
+                </div>
+                <div class="col-lg-4 d-none" >
+                    <div class="form-group">
+                        <label for="id_structure_concerne">Structure Concerne</label>
+                        <input type="hidden" id="id_structure_concerne" name="structure_concerne">
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="form-group">
+                        <label for="id_numserie">Numéro de Série de l'équipement</label>
+                        <input type="text" id="id_numserie" name="numserie" placeholder="Entrer le numéro de Série de l'équipement">
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="form-group">
+                        <label for="id_date_affectation">Date d'affectation</label>
+                        <input type="date" id="id_date_affectation" name="date_affectation">
+                    </div>
+                </div>
+                <div class="col-lg-12 submit mt-3">
+                    <a href="#" class="mr-3"><button type="submit" class="btn btn-submit">Ajouter</button></a>
+                    <a href="#" class="mr-3"><input type="reset" class="btn btn-cancel"></a>
+                </div>
+            </div>
+        </div>
+    </form>
+    
+    <!-- Display the "Decharge" button -->
+    <div class="mt-3" id="dechargeButtonDiv" style="display:none;">
+        <a href="#" class="btn btn-decharge ml-4 mb-4" id="dechargeButton">Decharge</a>
+    </div>
+    
+    
+
+
+<script>
+    function getUserData(userId) {
+        fetch(`/get-user-data/${userId}/`)
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Erreur lors de la récupération des données de l\'utilisateur.');
+                }
+                return response.json();
+            })
+            .then(data => {
+                document.getElementById('id_structure').value = data.structure;
+                document.getElementById('id_service').value = data.service;
+                document.getElementById('id_service_concerne').value = data.service_id;
+                document.getElementById('id_structure_concerne').value = data.structure_id;
+            })
+            .catch(error => {
+                alert(error.message);
+            });
+    }
+    document.addEventListener('DOMContentLoaded', function () {
+        // Handle form submission
+        document.getElementById('affecterForm').addEventListener('submit', function (event) {
+            event.preventDefault();
+            // Perform form submission using fetch or AJAX
+            fetch("/affecter-equipement/", {
+                method: "POST",
+                body: new FormData(document.querySelector("form")),
+            })
+                .then((response) => response.json())
+                .then((data) => {
+                    if (data.message === "Equipement assigned successfully") {
+                        document.getElementById('dechargeButtonDiv').style.display = 'block';
+                        // Assuming you have an assignment_id in your response JSON
+                        const assignmentId = data.assignment_id;
+                        // Update the "Decharge" button URL with the assignment_id
+                        const dechargeLink = document.getElementById('dechargeButton');
+                        dechargeLink.href = `/generate-bill/${assignmentId}/`;
+                    }
+                })
+                .catch((error) => {
+                    console.error("Error:", error);
+                });
+        });
+
+        // Handle "Decharge" button click
+        document.getElementById('dechargeButton').addEventListener('click', function (event) {
+            event.preventDefault();
+            // Open a new browser tab or window with the bill content
+            window.open(this.href, '_blank');
+        });
+    });
+
+
+</script>
+
+
+
+
+
+{% endblock %}

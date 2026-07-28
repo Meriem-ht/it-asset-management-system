@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/style.css' %}">
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="https://kit.fontawesome.com/356c3beb3c.js" crossorigin="anonymous"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>Decharge</title>
+</head>
+<body>
+    <div class="container decharge">
+    <div class="logo-decharge">
+    <img src="{% static 'images/logo1.png'%}" alt="logo">
+    </div>
+    <div class="d-flex flex-column mt-3">
+        <h5>Région de distribution d'ORAN</h5>
+        <h5>Concession de Distribution De Relizane</h5>
+        <h5>Division Exploitation Systeme Informatique</h5>
+    </div>
+    <div class="text-end">
+    <h5 class="my-5">Relizane le {{ dateaffe|date:"d/m/Y" }}</h5>
+    </div>
+
+    <h2 class="text-center mb-3 ">DECHARGE</h2>
+
+    <p class="mt-5 mb-4">Je Soussigné Mr <span> {{ user_info.nom }} {{ user_info.prénom }} </span>  Avoir reçus ce jour le matériel suivant : </p>
+    <table class="w-100 text-center">
+        <tr>
+            <th>TYPE</th>
+            <th>MARQUE</th>
+            <th>MODEL</th>
+            <th>NUM SERIE</th>
+            <th>CO_BARRE</th>
+        </tr>
+        <tr>
+            <td>{{ equipment_info.type }}</td>
+            <td>{{ equipment_info.marque }}</td>
+            <td>{{ equipment_info.model }}</td>
+            <td>{{ equipment_info.numserie }}</td>
+            <td>{{ equipment_info.codebar }}</td>
+        </tr>
+    </table>
+    <div class="text-end mr-5">
+    <h4>Signature</h4>
+    </div>
+</div>
+</body>
+</html>

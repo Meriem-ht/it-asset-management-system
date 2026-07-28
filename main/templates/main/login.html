@@ -1,0 +1,46 @@
+{% load static%}
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Home</title>
+        <link rel="stylesheet" href="{% static 'css/style.css'%}">
+        <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+        <script src="https://kit.fontawesome.com/356c3beb3c.js" crossorigin="anonymous"></script>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    </head>
+<body>
+    <div class="login">
+        <div class="left-side">
+            <div class="container">
+           <h1>Bienvenue</h1>
+           <form method="post">
+            {% csrf_token %}
+            <div class="username">
+                <label >Nom d'utilisateur </label>
+                <input type="text" placeholder="Entrer votre nom d'utilisateur" name="username">
+            </div>
+            <div class="password">
+                <label >Mot de passe  </label>
+                <input type="password" placeholder="Entrer votre mot de passe" name="password">
+            </div>
+
+
+            <button type="submit">Connectez-vous</button>
+           </form>
+        </div>
+    </div>
+    
+        <div class="right-side">
+            <img src="{% static 'images/login1.jpg' %}" alt="">
+        </div>
+    </div>
+</body>
+</html>
